@@ -1,0 +1,725 @@
+{
+  "students": {
+    "table": "students",
+    "pk": "student_id",
+    "title": "Учні",
+    "columns": [
+      "last_name",
+      "first_name",
+      "phone",
+      "status"
+    ],
+    "fields": [
+      {
+        "name": "first_name",
+        "label": "Ім’я",
+        "kind": "text",
+        "required": true,
+        "length": 60
+      },
+      {
+        "name": "last_name",
+        "label": "Прізвище",
+        "kind": "text",
+        "required": true,
+        "length": 60
+      },
+      {
+        "name": "birth_date",
+        "label": "Дата народження",
+        "kind": "date",
+        "required": false,
+        "readonly": false
+      },
+      {
+        "name": "phone",
+        "label": "Телефон",
+        "kind": "text",
+        "required": false,
+        "length": 20
+      },
+      {
+        "name": "email",
+        "label": "Електронна пошта",
+        "kind": "text",
+        "required": false,
+        "length": 120
+      },
+      {
+        "name": "guardian_name",
+        "label": "Ім’я представника",
+        "kind": "text",
+        "required": false,
+        "length": 120
+      },
+      {
+        "name": "guardian_phone",
+        "label": "Телефон представника",
+        "kind": "text",
+        "required": false,
+        "length": 20
+      },
+      {
+        "name": "enrollment_date",
+        "label": "Дата реєстрації",
+        "kind": "date",
+        "required": true,
+        "readonly": false
+      },
+      {
+        "name": "status",
+        "label": "Стан",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Active",
+          "Paused",
+          "Graduated"
+        ],
+        "initial": "Active"
+      }
+    ]
+  },
+  "teachers": {
+    "table": "teachers",
+    "pk": "teacher_id",
+    "title": "Викладачі",
+    "columns": [
+      "last_name",
+      "first_name",
+      "specialty",
+      "phone",
+      "status"
+    ],
+    "fields": [
+      {
+        "name": "first_name",
+        "label": "Ім’я",
+        "kind": "text",
+        "required": true,
+        "length": 60
+      },
+      {
+        "name": "last_name",
+        "label": "Прізвище",
+        "kind": "text",
+        "required": true,
+        "length": 60
+      },
+      {
+        "name": "phone",
+        "label": "Телефон",
+        "kind": "text",
+        "required": true,
+        "length": 20
+      },
+      {
+        "name": "email",
+        "label": "Електронна пошта",
+        "kind": "text",
+        "required": false,
+        "length": 120
+      },
+      {
+        "name": "specialty",
+        "label": "Спеціалізація",
+        "kind": "text",
+        "required": true,
+        "length": 100
+      },
+      {
+        "name": "hire_date",
+        "label": "Дата початку роботи",
+        "kind": "date",
+        "required": true,
+        "readonly": false
+      },
+      {
+        "name": "status",
+        "label": "Стан",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Active",
+          "OnLeave",
+          "Inactive"
+        ],
+        "initial": "Active"
+      }
+    ]
+  },
+  "courses": {
+    "table": "courses",
+    "pk": "course_id",
+    "title": "Програми",
+    "columns": [
+      "course_name",
+      "instrument_type",
+      "skill_level",
+      "tuition_fee",
+      "is_active"
+    ],
+    "fields": [
+      {
+        "name": "course_name",
+        "label": "Назва програми",
+        "kind": "text",
+        "required": true,
+        "length": 120
+      },
+      {
+        "name": "instrument_type",
+        "label": "Напрям / інструмент",
+        "kind": "text",
+        "required": true,
+        "length": 80
+      },
+      {
+        "name": "skill_level",
+        "label": "Рівень",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Beginner",
+          "Intermediate",
+          "Advanced"
+        ],
+        "initial": "Beginner"
+      },
+      {
+        "name": "duration_months",
+        "label": "Тривалість, місяців",
+        "kind": "integer",
+        "required": true,
+        "initial": 9
+      },
+      {
+        "name": "tuition_fee",
+        "label": "Місячна вартість, грн",
+        "kind": "decimal",
+        "required": true,
+        "precision": 10,
+        "scale": 2,
+        "initial": 1800
+      },
+      {
+        "name": "description",
+        "label": "Опис",
+        "kind": "textarea",
+        "required": false
+      },
+      {
+        "name": "is_active",
+        "label": "Доступна для зарахування",
+        "kind": "boolean",
+        "required": true,
+        "initial": true
+      }
+    ]
+  },
+  "groups": {
+    "table": "study_groups",
+    "pk": "group_id",
+    "title": "Навчальні групи",
+    "columns": [
+      "group_name",
+      "course_id",
+      "teacher_id",
+      "study_format",
+      "max_students",
+      "status"
+    ],
+    "fields": [
+      {
+        "name": "group_name",
+        "label": "Назва групи",
+        "kind": "text",
+        "required": true,
+        "length": 100
+      },
+      {
+        "name": "course_id",
+        "label": "Програма",
+        "kind": "ref",
+        "required": true,
+        "ref": "courses"
+      },
+      {
+        "name": "teacher_id",
+        "label": "Викладач",
+        "kind": "ref",
+        "required": true,
+        "ref": "teachers"
+      },
+      {
+        "name": "study_format",
+        "label": "Формат",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Group",
+          "Individual"
+        ],
+        "initial": "Group"
+      },
+      {
+        "name": "max_students",
+        "label": "Кількість місць",
+        "kind": "integer",
+        "required": true,
+        "initial": 6
+      },
+      {
+        "name": "start_date",
+        "label": "Початок навчання",
+        "kind": "date",
+        "required": true,
+        "readonly": false
+      },
+      {
+        "name": "end_date",
+        "label": "Завершення",
+        "kind": "date",
+        "required": false,
+        "readonly": false
+      },
+      {
+        "name": "status",
+        "label": "Стан",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Planned",
+          "Active",
+          "Completed",
+          "Cancelled"
+        ],
+        "initial": "Planned"
+      }
+    ]
+  },
+  "enrollments": {
+    "table": "enrollments",
+    "pk": "enrollment_id",
+    "title": "Зарахування",
+    "columns": [
+      "student_id",
+      "group_id",
+      "enrollment_date",
+      "agreed_monthly_fee",
+      "status"
+    ],
+    "fields": [
+      {
+        "name": "student_id",
+        "label": "Учень",
+        "kind": "ref",
+        "required": true,
+        "ref": "students"
+      },
+      {
+        "name": "group_id",
+        "label": "Група",
+        "kind": "ref",
+        "required": true,
+        "ref": "groups"
+      },
+      {
+        "name": "enrollment_date",
+        "label": "Дата зарахування",
+        "kind": "date",
+        "required": true,
+        "readonly": false
+      },
+      {
+        "name": "status",
+        "label": "Стан",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Active",
+          "Paused",
+          "Completed",
+          "Withdrawn"
+        ],
+        "initial": "Active"
+      },
+      {
+        "name": "agreed_monthly_fee",
+        "label": "Погоджена плата на місяць, грн",
+        "kind": "decimal",
+        "required": true,
+        "precision": 10,
+        "scale": 2
+      }
+    ]
+  },
+  "rooms": {
+    "table": "classrooms",
+    "pk": "classroom_id",
+    "title": "Аудиторії",
+    "columns": [
+      "room_name",
+      "capacity",
+      "floor_number",
+      "is_available"
+    ],
+    "fields": [
+      {
+        "name": "room_name",
+        "label": "Назва аудиторії",
+        "kind": "text",
+        "required": true,
+        "length": 70
+      },
+      {
+        "name": "capacity",
+        "label": "Місць",
+        "kind": "integer",
+        "required": true,
+        "initial": 8
+      },
+      {
+        "name": "floor_number",
+        "label": "Поверх",
+        "kind": "integer",
+        "required": false
+      },
+      {
+        "name": "equipment_description",
+        "label": "Обладнання",
+        "kind": "textarea",
+        "required": false
+      },
+      {
+        "name": "is_available",
+        "label": "Доступна для занять",
+        "kind": "boolean",
+        "required": true,
+        "initial": true
+      }
+    ]
+  },
+  "lessons": {
+    "table": "lessons",
+    "pk": "lesson_id",
+    "title": "Розклад",
+    "columns": [
+      "lesson_date",
+      "start_time",
+      "end_time",
+      "group_id",
+      "classroom_id",
+      "lesson_status"
+    ],
+    "fields": [
+      {
+        "name": "group_id",
+        "label": "Навчальна група",
+        "kind": "ref",
+        "required": true,
+        "ref": "groups"
+      },
+      {
+        "name": "classroom_id",
+        "label": "Аудиторія",
+        "kind": "ref",
+        "required": true,
+        "ref": "rooms"
+      },
+      {
+        "name": "lesson_date",
+        "label": "Дата заняття",
+        "kind": "date",
+        "required": true,
+        "readonly": false
+      },
+      {
+        "name": "start_time",
+        "label": "Початок",
+        "kind": "time",
+        "required": true
+      },
+      {
+        "name": "end_time",
+        "label": "Завершення",
+        "kind": "time",
+        "required": true
+      },
+      {
+        "name": "lesson_status",
+        "label": "Стан",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Planned",
+          "Completed",
+          "Cancelled"
+        ],
+        "initial": "Planned"
+      },
+      {
+        "name": "topic",
+        "label": "Тема заняття",
+        "kind": "text",
+        "required": false,
+        "length": 160
+      }
+    ]
+  },
+  "payments": {
+    "table": "payments",
+    "pk": "payment_id",
+    "title": "Оплати",
+    "columns": [
+      "enrollment_id",
+      "billing_month",
+      "amount",
+      "payment_method",
+      "payment_status"
+    ],
+    "fields": [
+      {
+        "name": "enrollment_id",
+        "label": "Зарахування",
+        "kind": "ref",
+        "required": true,
+        "ref": "enrollments"
+      },
+      {
+        "name": "billing_month",
+        "label": "Місяць навчання (перше число)",
+        "kind": "date",
+        "required": true,
+        "readonly": false
+      },
+      {
+        "name": "payment_date",
+        "label": "Дата платежу",
+        "kind": "date",
+        "required": true,
+        "readonly": false
+      },
+      {
+        "name": "amount",
+        "label": "Сума, грн",
+        "kind": "decimal",
+        "required": true,
+        "precision": 10,
+        "scale": 2
+      },
+      {
+        "name": "payment_method",
+        "label": "Спосіб",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Cash",
+          "Card",
+          "Transfer"
+        ],
+        "initial": "Cash"
+      },
+      {
+        "name": "payment_status",
+        "label": "Стан",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Pending",
+          "Confirmed",
+          "Refunded"
+        ],
+        "initial": "Pending"
+      },
+      {
+        "name": "receipt_number",
+        "label": "Номер квитанції",
+        "kind": "text",
+        "required": false,
+        "length": 60
+      },
+      {
+        "name": "comment",
+        "label": "Примітка",
+        "kind": "textarea",
+        "required": false
+      }
+    ]
+  },
+  "instruments": {
+    "table": "instruments",
+    "pk": "instrument_id",
+    "title": "Інструменти",
+    "columns": [
+      "inventory_code",
+      "instrument_name",
+      "instrument_type",
+      "condition_status"
+    ],
+    "fields": [
+      {
+        "name": "inventory_code",
+        "label": "Інвентарний код",
+        "kind": "text",
+        "required": true,
+        "length": 40
+      },
+      {
+        "name": "instrument_name",
+        "label": "Назва інструмента",
+        "kind": "text",
+        "required": true,
+        "length": 120
+      },
+      {
+        "name": "instrument_type",
+        "label": "Тип інструмента",
+        "kind": "text",
+        "required": true,
+        "length": 80
+      },
+      {
+        "name": "condition_status",
+        "label": "Стан",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Excellent",
+          "Good",
+          "Repair",
+          "Retired"
+        ],
+        "initial": "Good"
+      },
+      {
+        "name": "acquisition_date",
+        "label": "Дата придбання",
+        "kind": "date",
+        "required": false,
+        "readonly": false
+      },
+      {
+        "name": "notes",
+        "label": "Примітка",
+        "kind": "textarea",
+        "required": false
+      }
+    ]
+  },
+  "loans": {
+    "table": "instrument_loans",
+    "pk": "loan_id",
+    "title": "Видачі інструментів",
+    "columns": [
+      "instrument_id",
+      "student_id",
+      "issue_date",
+      "due_date",
+      "return_date"
+    ],
+    "fields": [
+      {
+        "name": "instrument_id",
+        "label": "Інструмент",
+        "kind": "ref",
+        "required": true,
+        "ref": "instruments"
+      },
+      {
+        "name": "student_id",
+        "label": "Учень",
+        "kind": "ref",
+        "required": true,
+        "ref": "students"
+      },
+      {
+        "name": "issue_date",
+        "label": "Дата видачі",
+        "kind": "date",
+        "required": true,
+        "readonly": false
+      },
+      {
+        "name": "due_date",
+        "label": "Повернути до",
+        "kind": "date",
+        "required": true,
+        "readonly": false
+      },
+      {
+        "name": "return_date",
+        "label": "Повернуто",
+        "kind": "date",
+        "required": false,
+        "readonly": true
+      },
+      {
+        "name": "condition_on_issue",
+        "label": "Стан при видачі",
+        "kind": "text",
+        "required": false,
+        "length": 100
+      },
+      {
+        "name": "condition_on_return",
+        "label": "Стан при поверненні",
+        "kind": "text",
+        "required": false,
+        "length": 100
+      }
+    ]
+  },
+  "users": {
+    "table": "users",
+    "pk": "user_id",
+    "title": "Облікові записи",
+    "columns": [
+      "username",
+      "role",
+      "teacher_id",
+      "is_active"
+    ],
+    "fields": [
+      {
+        "name": "username",
+        "label": "Логін",
+        "kind": "text",
+        "required": true,
+        "length": 60
+      },
+      {
+        "name": "password",
+        "label": "Пароль",
+        "kind": "password",
+        "required": false,
+        "length": 100
+      },
+      {
+        "name": "role",
+        "label": "Роль",
+        "kind": "select",
+        "required": true,
+        "options": [
+          "Admin",
+          "Teacher"
+        ],
+        "initial": "Teacher"
+      },
+      {
+        "name": "teacher_id",
+        "label": "Викладач",
+        "kind": "ref",
+        "required": false,
+        "ref": "teachers"
+      },
+      {
+        "name": "is_active",
+        "label": "Доступ до системи",
+        "kind": "boolean",
+        "required": true,
+        "initial": true
+      }
+    ]
+  }
+}

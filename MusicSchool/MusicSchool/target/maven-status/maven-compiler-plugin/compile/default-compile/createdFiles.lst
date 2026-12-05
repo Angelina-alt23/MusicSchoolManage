@@ -1,0 +1,12 @@
+ua/musicschool/config/DemoAccess.class
+ua/musicschool/data/RegisterCatalog$1.class
+ua/musicschool/data/RegisterCatalog$Field.class
+ua/musicschool/data/RegisterCatalog.class
+ua/musicschool/data/SchoolStore.class
+ua/musicschool/config/SecuritySetup.class
+ua/musicschool/data/RegisterCatalog$Register.class
+ua/musicschool/MusicSchoolApplication.class
+ua/musicschool/config/SecuritySetup$1.class
+ua/musicschool/service/SchoolService.class
+ua/musicschool/web/ApiErrors.class
+ua/musicschool/web/SchoolApi.class
